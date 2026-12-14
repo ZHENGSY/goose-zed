@@ -1,7 +1,7 @@
 ; Goose syntax highlighting for Zed.
 ;
 ; Copied from the grammar's own query,
-; https://github.com/aardappel/goose/blob/9412b80f52d833c4697cffdbbf1f4eeb5195cd41/tree-sitter/queries/highlights.scm,
+; https://github.com/aardappel/goose/blob/052dc6ff8d749decc0346ee1bb73dc2772385115/tree-sitter/queries/highlights.scm,
 ; and adapted to Zed's capture names:
 ;
 ;   @module           -> @namespace
@@ -67,6 +67,8 @@
 (variant_type variant: (identifier) @constant @variant)
 (struct_literal variant: (identifier) @constant @variant)
 (variant_constant variant: (identifier) @constant @variant)
+; `yield w as (Ready, Hangup)`: the listed names are variants.
+(yield_answers (identifier) @constant @variant)
 (variant_pattern variant: (identifier) @constant @variant)
 (pattern_list (identifier) @constant @variant)
 (range_pattern (identifier) @constant @variant)
@@ -87,6 +89,8 @@
 
 ; The queries of a const if condition, keywords there only.
 (const_query name: (identifier) @keyword)
+; `assert` after `const`: elsewhere it is the builtin's name.
+(const_assert_statement "assert" @keyword)
 
 [
   "fn"
@@ -97,6 +101,7 @@
   "let"
   "var"
   "const"
+  "linear"
   "pad"
   "reusable"
   "namespace"
@@ -117,6 +122,12 @@
 ] @keyword.import
 
 "return" @keyword.return
+
+; A coroutine's header clauses, and its suspension.
+[
+  "yield"
+  "resume"
+] @keyword.coroutine
 
 [
   "if"
@@ -172,7 +183,12 @@
    "thread_spawn" "thread_wait" "qput" "qget" "qpoll" "default" "copy"
    "to_bytes" "bytes_of" "from_bytes" "embed_shader" "embed_file" "index_of"
    "push" "append" "pop" "pop_n" "resize" "clear" "alloc_index" "alloc_ref"
-   "free" "alloc_slice" "realloc_slice" "free_slice"))
+   "free" "alloc_slice" "realloc_slice" "free_slice"
+   ; v2026.6: coroutines, linear handles, call location and new stdlib names.
+   "resume" "result" "take" "replace" "src_file" "src_line"
+   "release" "release_all" "take_slice" "take_copy" "trim"
+   "add_carry" "sub_borrow" "format_int" "format_uint" "hash_combine"
+   "holds_linear" "has_default" "same"))
 
 (line_comment) @comment
 (block_comment) @comment

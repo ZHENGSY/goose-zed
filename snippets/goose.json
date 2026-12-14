@@ -254,5 +254,97 @@
       "$0"
     ],
     "description": "Contiguous-run pool with stable backing storage (v2026.4)"
+  },
+  "Coroutine": {
+    "prefix": "coro",
+    "body": [
+      "coro fn ${1:name}(${2:n: i64}) ${3:yield i64} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Coroutine: declares a function and its resumable frame (v2026.6, experimental)"
+  },
+  "Yield": {
+    "prefix": "yield",
+    "body": [
+      "yield ${1:value};$0"
+    ],
+    "description": "Suspend a coroutine and hand a value to its resumer"
+  },
+  "Yield with answers": {
+    "prefix": "yieldas",
+    "body": [
+      "yield ${1:value} as (${2:Ready}, ${3:Hangup});$0"
+    ],
+    "description": "Suspend, accepting only the listed enum variants as a resume answer"
+  },
+  "Resume": {
+    "prefix": "resume",
+    "body": [
+      "let ${2:v}, ${3:more} = resume(${1:frame});$0"
+    ],
+    "description": "Run a coroutine frame to its next yield; resuming a finished frame aborts"
+  },
+  "Linear binding": {
+    "prefix": "linear",
+    "body": [
+      "let ${1:h}: linear ${2:T&} = ${3:value};$0"
+    ],
+    "description": "Move a linear handle into an annotated binding; consume it exactly once"
+  },
+  "Trusted function": {
+    "prefix": "trustedfn",
+    "body": [
+      "trusted fn ${1:name}(${2:h: linear T&}) ${3:-> linear T&} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "The only function that may return a plain value as linear or leave one unconsumed"
+  },
+  "Inline function": {
+    "prefix": "inlinefn",
+    "body": [
+      "inline fn ${1:name}(${2:args}) ${3:-> i64} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "A call kept in Goose but marked GS_INLINE in the generated C"
+  },
+  "Simd function": {
+    "prefix": "simdfn",
+    "body": [
+      "simd fn ${1:name}(${2:args}) ${3:-> i64} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Vector function compiled by the C compiler"
+  },
+  "Namespace alias": {
+    "prefix": "nsalias",
+    "body": [
+      "namespace ${1:g} = ${2:geo};$0"
+    ],
+    "description": "File-local alias for a namespace (must precede all declarations)"
+  },
+  "Const assert": {
+    "prefix": "constassert",
+    "body": [
+      "const assert ${1:condition}, \"${2:message}\";$0"
+    ],
+    "description": "Fail the specialization with a message when a const condition is false"
+  },
+  "Take handle": {
+    "prefix": "take",
+    "body": [
+      "let ${1:h} = ${2:p}.take(${3:value});$0"
+    ],
+    "description": "Take a slot from a pool as a linear handle"
+  },
+  "Release handle": {
+    "prefix": "release",
+    "body": [
+      "${1:p}.release(${2:h});$0"
+    ],
+    "description": "Consume a linear handle and free its slot"
   }
 }

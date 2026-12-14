@@ -8,9 +8,11 @@ Server Protocol on stdin and stdout. This extension gives Zed a Goose language
 and starts that server for diagnostics, hover, go to definition, references,
 rename, symbols, completion, signature help, inlay hints, folding and
 formatting. The grammar is the one upstream ships in `tree-sitter/`, pinned by
-`rev`: `defer`, `root` structs, `const if`, variant constants, numeric
-separators and `extern "lib" { … }` blocks bound from a shared library all
-parse and highlight.
+`rev` at the v2026.6 tag. `defer`, `root` structs, `const if`, variant
+constants, numeric separators and `extern "lib" { … }` blocks parse and
+highlight; so do v2026.6's `coro fn` with `yield`/`resume`, `linear` types,
+`const assert`, namespace aliases, and the `inline`/`simd`/`trusted`/
+`checkfree`/`deprecated` modifiers.
 
 ## Features
 
@@ -24,8 +26,10 @@ parse and highlight.
 - Snippets: `main`, `fn`, `struct`, `enum`, `for`, `match`, `guard`,
   `loop`, `let`, `const`, `defer`, `extern "lib"` blocks, the full array
   family (`T[k]`, `T[]`, `T[..]`, `T[..k]`, `T[>..]` grow-only, `T[>..<]`
-  grow-shrink, `reusable` — deprecated in v2026.4), and the v2026.4
-  `slot_pool`/`slice_pool` replacements.
+  grow-shrink, `reusable` — deprecated in v2026.4), the v2026.4
+  `slot_pool`/`slice_pool` replacements, and v2026.6's `coro fn`, `yield`,
+  `resume`, `linear`, `trusted`/`inline`/`simd fn`, `const assert`,
+  namespace aliases and pool `take`/`release`.
 - Tasks: `goose run`, `goose check`, `goose build` (task runner), and a run
   button above `fn main`.
 - The Goose LSP's semantic tokens, when enabled in Zed with
@@ -34,7 +38,7 @@ parse and highlight.
 ## Requirements
 
 A Goose compiler that has `goose lsp` (run `goose lsp --help` to check) —
-v2026.4 or newer for the grammar and the formatting this extension ships with.
+v2026.6 or newer for the grammar and the formatting this extension ships with.
 The extension looks for it in this order:
 
 1. `lsp.goose.binary.path` from Zed settings;
@@ -69,7 +73,8 @@ Zed caches each grammar as a git clone under `grammars/goose/` inside the
 extension directory, and only reuses that clone when its `origin` matches the
 `repository` URL in `extension.toml`. Version 0.2.1 moved the grammar from
 this repository to upstream's, now that upstream checks in the generated
-parser, so the stale clone fails the check and installation aborts with:
+parser; version 0.3.0 pins it to the v2026.6 tag, so a clone left at the older
+revision is also refreshed. A stale clone fails the check and aborts with:
 
 ```text
 Failed to install dev extension: compiling grammar 'goose'
@@ -91,7 +96,7 @@ upstream:
 ```toml
 [grammars.goose]
 repository = "https://github.com/aardappel/goose"
-rev = "9412b80f52d833c4697cffdbbf1f4eeb5195cd41"
+rev = "052dc6ff8d749decc0346ee1bb73dc2772385115"  # v2026.6
 path = "tree-sitter"
 ```
 
@@ -121,7 +126,7 @@ Everything lives under `lsp.goose` in Zed's `settings.json`:
     "goose": {
       // Optional: a compiler outside $PATH.
       "binary": {
-        "path": "/Users/me/goose-v2026.4-macos-arm64/goose",
+        "path": "/Users/me/goose-v2026.6-macos-arm64/goose",
         // Optional: defaults to ["lsp"]. Use e.g. ["lsp", "--stdlib", "/path/to/stdlib"].
         "arguments": ["lsp"],
         "env": { "GOOSE_STDLIB": "/path/to/goose/stdlib" }

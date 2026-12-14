@@ -1,6 +1,6 @@
 id = "goose"
 name = "Goose"
-version = "0.2.1"
+version = "0.3.0"
 schema_version = 1
 description = "Goose language support: syntax highlighting, the Goose language server (diagnostics, hover, go to definition, references, rename, symbols, completion, signature help, inlay hints, folding, formatting), snippets and run tasks."
 authors = ["Simon Zheng"]
@@ -19,5 +19,7 @@ languages = ["Goose"]
 # loader can clone that tree and compile the parser at `path` without running
 # the tree-sitter CLI. `rev` is a commit on master that contains both.
 repository = "https://github.com/aardappel/goose"
-rev = "9412b80f52d833c4697cffdbbf1f4eeb5195cd41"
+# v2026.6: parser.c with coroutines, linear types, const assert, namespace
+# aliases and the deprecated/trusted/checkfree/simd/inline modifiers.
+rev = "052dc6ff8d749decc0346ee1bb73dc2772385115"
 path = "tree-sitter"

@@ -2,6 +2,11 @@
   "namespace" @context
   name: (identifier) @name) @item
 
+; `namespace g = image;`: a file-local alias for another namespace.
+(namespace_alias
+  "namespace" @context
+  name: (identifier) @name) @item
+
 (import_declaration
   "import" @context
   path: (import_path) @name) @item
